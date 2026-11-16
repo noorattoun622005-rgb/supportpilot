@@ -76,6 +76,7 @@ README.md, SCOREBOARD.md, config.yaml, requirements.txt, .env.example
 train_cpt.py, train_sft.py, score.py, src/
 notebooks/phase2.ipynb            the whole pipeline in one notebook, with outputs
 notebooks/run_on_kaggle.ipynb     runs the three scripts on Kaggle (run_on_kaggle_output.ipynb = our run, with outputs)
+notebooks/hf_upload_to_org.ipynb  uploads both models to the team organization; hf_check_from_hub.ipynb loads them back
 tests/test_questions.csv          30 test cases (v2, used for scoring)
 tests/test_questions_v1_original.csv, build_test_v2.py   v1 and the v1 -> v2 changes
 data/guidelines.json, kb.json     ABCD v1.1 documents
@@ -94,9 +95,17 @@ tools/                            build_sft_pairs.py, handbook.py (+ _v1_pairs.p
 
 ## Checkpoints and keys
 
-Checkpoints are not in Git. The best continued-pretraining and SFT checkpoints are on the Hugging Face Hub (private
-repositories; access on request): **[`noorattoun/abcd-smollm2-cpt`](https://huggingface.co/noorattoun/abcd-smollm2-cpt)**
-and **[`noorattoun/abcd-smollm2-sft`](https://huggingface.co/noorattoun/abcd-smollm2-sft)**. `score.py` loads them from
+Checkpoints are not in Git. The continued-pretrained and SFT models are on the Hugging Face Hub, as private
+repositories of our team organization **`supportpilot`**:
+
+- **[`supportpilot/supportpilot-cpt`](https://huggingface.co/supportpilot/supportpilot-cpt)** — after continued pretraining
+- **[`supportpilot/supportpilot-sft`](https://huggingface.co/supportpilot/supportpilot-sft)** — after SFT
+
+Each repository has the tokenizer with our chat template (the ABCD dialogue format: `Customer support conversation.` /
+`Customer: <question>` / `Agent:`) and a model card with the base model, training data, training settings and scores.
+They were uploaded with `push_to_hub` from Kaggle ([`notebooks/hf_upload_to_org.ipynb`](notebooks/hf_upload_to_org.ipynb)) and loaded
+back from the Hub in a fresh notebook that generates one answer per model ([`notebooks/hf_check_from_hub.ipynb`](notebooks/hf_check_from_hub.ipynb)).
+`score.py` loads them from
 there when `checkpoints/` is not present (set `HF_TOKEN`).
 
 The Hub checkpoints come from our run of the scripts ([`notebooks/run_on_kaggle_output.ipynb`](notebooks/run_on_kaggle_output.ipynb)).

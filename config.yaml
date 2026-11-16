@@ -3,12 +3,12 @@ seed: 42
 base_model: HuggingFaceTB/SmolLM2-135M      # allowed by the brief
 
 # Where the trained models are. Local folders are used if they exist, otherwise the Hugging Face Hub repos.
-# hub_user is filled in once the checkpoints are pushed (python train_cpt.py --push / train_sft.py --push).
-hub_user: noorattoun
+# hub_user = the team organization on Hugging Face (python train_cpt.py --push / train_sft.py --push).
+hub_user: supportpilot
 models:
   base: HuggingFaceTB/SmolLM2-135M
-  cpt:  {local: checkpoints/cpt/best, hub: abcd-smollm2-cpt}
-  sft:  {local: checkpoints/sft/best, hub: abcd-smollm2-sft}
+  cpt:  {local: checkpoints/cpt/best, hub: supportpilot-cpt}
+  sft:  {local: checkpoints/sft/best, hub: supportpilot-sft}
 
 paths:
   guidelines: data/guidelines.json
