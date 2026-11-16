@@ -23,10 +23,10 @@ First-round grader agreement **49/54 = 90.7%, Cohen's κ = 0.742**. Full table: 
 
 | Member | Role | Contribution |
 |---|---|---|
-| Noor Attoun | Team lead, training, grader A, report | Ran the notebook on Kaggle (CPT and SFT), chose the model and settings, graded as grader A, wrote the report and decision log |
-| Shahd Al-Omari | SFT data, grader B, error analysis | Built and reviewed the 591 SFT pairs and the overlap check, graded as grader B, labelled the 19 wrong SFT answers |
-| Faten Jadou | Corpus and test set | Prepared the CPT corpus (cleaning, PII placeholders, splits) and revised the test set v1 → v2 |
-| Yaqeen Ziad | Results and repository | Built the scoreboard, tables and figures, organised the repository and README |
+| Noor Attoun | Team lead, training, models on Hugging Face, grader A, repository, report | Chose the model and training settings, ran the notebook and the scripts on Kaggle (continued pretraining and SFT), uploaded both models to the team organization on Hugging Face, graded the 54 long answers as grader A, organised the repository and README, wrote the report and decision log |
+| Shahd Al-Omari | SFT data, grader B, error analysis | Built and reviewed the 591 SFT pairs and the overlap check, graded the 54 long answers as grader B, labelled the 19 wrong SFT answers |
+| Faten Jadou | Corpus | Prepared the CPT corpus (cleaning, PII placeholders, document-level splits) |
+| Yaqeen Ziad | Test set and results | Revised the 30 test questions from v1 to v2, built the scoreboard, tables and figures |
 
 All four members hand-checked 15 SFT pairs each (`results/sft_hand_check_graded.xlsx`).
 
