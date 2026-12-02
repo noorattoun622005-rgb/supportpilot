@@ -1,0 +1,29 @@
+{
+  "accuracy": 0.5,
+  "refusal_accuracy": 0.8333333333333334,
+  "over_refusal": 0.125,
+  "stopped_cleanly": 1.0,
+  "latency_s": 3.4117333333333333,
+  "human_graded": 0,
+  "to_grade": 18,
+  "tokens_per_s": 8.589396852402258,
+  "laptop": {
+    "os": "Windows 11",
+    "processor": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "machine": "AMD64",
+    "python": "3.13.2",
+    "api": "ollama",
+    "ram_gb": 15.7,
+    "cpu_cores": 10,
+    "model": "MSI Cyborg 15 A12VF",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (8 GB) + Intel UHD Graphics",
+    "ram_installed_gb": 16,
+    "ollama_verbose": {
+      "eval_rate_tokens_per_s": 93.02,
+      "prompt_eval_rate_tokens_per_s": 156.23,
+      "note": "ollama run --verbose after warm-up; the first two prompts were slow (GPU warm-up)"
+    }
+  },
+  "tokens_per_s_median_api": 8.17802726585479,
+  "note_tokens_per_s": "score.py measures end to end over the API (prompt + answer + HTTP), averaged over 30 questions; the first questions include GPU warm-up"
+}

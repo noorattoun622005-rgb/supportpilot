@@ -1,5 +1,6 @@
 FROM ./supportpilot-Q4_K_M.gguf
 # ChatML, the template SmolLM2-Instruct was fine-tuned with (over .Messages, so earlier turns are kept)
+# Greedy decoding as on the GPU: temperature 0 and no repetition penalty (Ollama's default is 1.1)
 TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
 {{ .Content }}<|im_end|>
 {{ end }}<|im_start|>assistant
@@ -8,4 +9,5 @@ SYSTEM """You are a customer support agent for AcmeCorp. Answer using AcmeCorp s
 PARAMETER stop "<|im_end|>"
 PARAMETER stop "<|im_start|>"
 PARAMETER temperature 0
+PARAMETER repeat_penalty 1.0
 PARAMETER num_predict 128

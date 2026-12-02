@@ -33,6 +33,7 @@ TOKENIZER_FILES = ["tokenizer.json", "tokenizer_config.json", "vocab.json", "mer
 MODELFILE = '''FROM ./{gguf}
 # ChatML, the template SmolLM2-Instruct was fine-tuned with. Written over .Messages so earlier turns of a
 # conversation (multi-turn test questions) are kept, exactly as apply_chat_template builds them.
+# Greedy decoding as in score.py on the GPU: temperature 0 and no repetition penalty (Ollama's default is 1.1).
 TEMPLATE """{{{{- range .Messages }}}}<|im_start|>{{{{ .Role }}}}
 {{{{ .Content }}}}<|im_end|>
 {{{{ end }}}}<|im_start|>assistant
@@ -41,6 +42,7 @@ SYSTEM """{system}"""
 PARAMETER stop "<|im_end|>"
 PARAMETER stop "<|im_start|>"
 PARAMETER temperature 0
+PARAMETER repeat_penalty 1.0
 PARAMETER num_predict {max_new}
 '''
 

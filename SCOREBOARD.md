@@ -12,5 +12,8 @@ Same 30 test questions (`tests/test_questions.csv`, 6 should be refused) and the
 | 3 | Larger model + SFT | LoRA (16-bit base) | 50.0%* | 50.0% | 3.76 GB | 4.8 min |
 | 3 | Larger model + SFT | QLoRA (4-bit base) | 28.3%* | 83.3% | 1.60 GB | 5.9 min |
 | 3 | Larger model + SFT | QLoRA with Unsloth | 31.7%* | 83.3% | 5.16 GB | 3.2 min |
+| 3 | Best model, Q4_K_M GGUF on a laptop | Local deployment | 50.0%* | 83.3% | — | — |
 
-\* provisional (keyword rubric) until hand-graded: zero-shot: 18 answers not hand-graded yet; few-shot: 18 answers not hand-graded yet; lora: 18 answers not hand-graded yet; qlora: 18 answers not hand-graded yet; unsloth: 18 answers not hand-graded yet
+\* provisional (keyword rubric) until hand-graded: zero-shot: 18 answers not hand-graded yet; few-shot: 18 answers not hand-graded yet; lora: 18 answers not hand-graded yet; qlora: 18 answers not hand-graded yet; unsloth: 18 answers not hand-graded yet; gguf: 18 answers not hand-graded yet
+
+Laptop model: `supportpilot-Q4_K_M.gguf` (0.98 GB, Q4_K_M, from the lora adapter), 8.6 tokens/s via ollama on Windows 11, 12th Gen Intel(R) Core(TM) i7-12650H, 15.7 GB RAM.
