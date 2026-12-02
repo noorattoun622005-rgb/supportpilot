@@ -30,12 +30,23 @@ are in Git; the only secret is `HF_TOKEN` (see [`.env.example`](.env.example)), 
 
 ## Team and roles
 
+**Phase 2**
+
 | Member | Role | Contribution |
 |---|---|---|
 | Noor Attoun | Team lead, training, grader A, repository, report | Chose the model and settings, ran all training on Kaggle and uploaded both models to Hugging Face, graded the 54 long answers as grader A, organised the repository and wrote the report and decision log |
 | Shahd Al-Omari | SFT data, grader B, error analysis | Built and reviewed the 591 SFT pairs and the overlap check, graded the 54 long answers as grader B, labelled the 19 wrong SFT answers |
 | Faten Jadou | Corpus | Prepared the CPT corpus (cleaning, PII placeholders, document-level splits) |
 | Yaqeen Ziad | Test set and results | Revised the 30 test questions from v1 to v2, built the scoreboard, tables and figures |
+
+**Phase 3** (work divided equally)
+
+| Member | Contribution |
+|---|---|
+| Noor Attoun | LoRA and QLoRA training on Kaggle (`train_lora.py`), memory estimates and cost table, ran the GGUF model in Ollama on her laptop, grader A |
+| Shahd Al-Omari | Scoring of all models (`score.py`, API scoring of the laptop model), error analysis and scoreboard |
+| Faten Jadou | Unsloth run (`train_unsloth.py`), merge and GGUF conversion (`merge_and_convert.py`), Hugging Face uploads and model cards, grader B |
+| Yaqeen Ziad | Modelfile and template checks, significance test (`tools/significance.py`), README, report editing and demo video |
 
 ## Setup
 
@@ -122,7 +133,21 @@ model), wall-clock training time, adapter size on disk and the best validation l
 python tools/phase3_grading.py make     # blind sheets for the two graders (identical answers graded once)
 python tools/phase3_grading.py apply    # agreement + Cohen's kappa, disagreements to settle, human_grades.csv
 python tools/scoreboard.py
+python tools/significance.py            # paired bootstrap: is a difference larger than 30-question noise?
 ```
+
+### Phase 3 results in short
+
+| Model | Accuracy | Refusal accuracy | Peak GPU memory | Training time |
+|---|---|---|---|---|
+| zero-shot / 3-shot | 25.0% / 33.3% | 66.7% / 66.7% | — | — |
+| LoRA (16-bit base) | **43.3%** | 33.3% | 3.76 GB (estimate 4.35) | 4.8 min |
+| QLoRA (4-bit base) | 28.3% | 100% | 1.60 GB (estimate 2.04) | 5.9 min |
+| QLoRA with Unsloth | 35.0% | 100% | 5.16 GB | 3.2 min |
+| LoRA as Q4_K_M GGUF on the laptop | 40.0% | 50.0% | 0.98 GB file, 93 tokens/s | — |
+
+Graders agreed on 85 of 94 long answers (90.4%, Cohen's κ 0.83). No difference between models is larger than the
+noise of a 30-question test (all 95% bootstrap intervals include zero). Full discussion: [Phase 3 report](report/Phase3_Report.pdf).
 
 ## Repository
 
