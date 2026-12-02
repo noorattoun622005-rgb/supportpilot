@@ -3,10 +3,10 @@
   "refusal_accuracy": 0.8333333333333334,
   "over_refusal": 0.125,
   "stopped_cleanly": 1.0,
-  "latency_s": 3.4117333333333333,
+  "latency_s": 2.6844333333333337,
   "human_graded": 0,
   "to_grade": 18,
-  "tokens_per_s": 8.589396852402258,
+  "tokens_per_s": 9.007572290712854,
   "laptop": {
     "os": "Windows 11",
     "processor": "12th Gen Intel(R) Core(TM) i7-12650H",
@@ -24,6 +24,7 @@
       "note": "ollama run --verbose after warm-up; the first two prompts were slow (GPU warm-up)"
     }
   },
-  "tokens_per_s_median_api": 8.17802726585479,
-  "note_tokens_per_s": "score.py measures end to end over the API (prompt + answer + HTTP), averaged over 30 questions; the first questions include GPU warm-up"
+  "tokens_per_s_median_api": 8.554563927465516,
+  "note_tokens_per_s": "score.py measures end to end over the API (prompt + answer + HTTP), averaged over 30 questions; the first question includes warm-up",
+  "decoding_check": "Run twice: with Ollama's default repeat_penalty 1.1 and with repeat_penalty 1.0 (as on the GPU). All 30 answers were identical, so the differences from the 16-bit model come from the Q4_K_M weights, not from decoding settings."
 }
