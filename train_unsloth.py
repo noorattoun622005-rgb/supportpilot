@@ -9,8 +9,10 @@ Writes checkpoints/phase3/unsloth/best/, results/phase3/cost_unsloth.json, resul
 """
 import argparse
 import json
+import os
 import time
 
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")   # before unsloth/torch touch CUDA
 import unsloth  # noqa: F401  (must be imported before transformers)
 from unsloth import FastLanguageModel
 
