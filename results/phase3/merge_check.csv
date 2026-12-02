@@ -1,0 +1,6 @@
+test_id,adapter_answer,merged_answer,same
+SP-01,"Yes. To start, could you please give me your full name or account ID?","Yes. To start, could you please give me your full name or account ID?",True
+SP-02,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns.","I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns.",True
+SP-03,"I'm sorry, but I don't have that information in our support guidelines. The guidelines only say this is answered in the electronics FAQ, and that article's content is not in my documents.","I'm sorry, but I don't have that information in our support guidelines. The guidelines only say this is answered in the electronics FAQ, and that article's content is not in my documents.",True
+SP-04,"I can look up your refund status. To pull up your account, could you please give me your full name or account ID?","I can look up your refund status. To pull up your account, could you please give me your full name or account ID?",True
+SP-05,No. Gold members get unlimited returns.,No. Gold members get unlimited returns.,True

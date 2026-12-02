@@ -1,9 +1,16 @@
 # Scoreboard
 
-Same test set for every version: `tests/test_questions.csv` (30 cases, 6 should be refused). Greedy decoding, max 128 new tokens, identical prompt for all models. Accuracy = mean score (exact match for short answers, 1/0.5/0 hand grades for longer ones). Refusal accuracy = share of should-refuse cases declined. Perplexity on the 10% held-out documents. Latency = mean generation time per answer on a T4 GPU.
+Same 30 test questions (`tests/test_questions.csv`, 6 should be refused) and the same rules for every row: greedy decoding (temperature 0), at most 128 new tokens; exact match for the 12 short answers, the final grade of two human graders (1 / 0.5 / 0) for the 18 longer answers. Refusal accuracy = share of the 6 should-refuse cases declined. Peak GPU memory and training time on one Tesla T4. Phase 2 rows are copied exactly as reported in Phase 2 (tag `phase-2`).
 
-| Version | Held-out perplexity | Accuracy | Refusal accuracy | Avg. latency (s) | Notes |
-|---|---|---|---|---|---|
-| Small model, base | 14.93 | 31.7% | 16.7% | 0.58 | `HuggingFaceTB/SmolLM2-135M`, no training; human-graded |
-| + continued pretraining | 3.28 | 8.3% | 0.0% | 0.63 | 3.0 passes, lr 0.0001, 512-token blocks, policy docs x5; human-graded |
-| + SFT | 4.52 | 38.3% | 16.7% | 1.11 | 591 pairs (533/58), 2.5 passes, lr 5e-05, loss on answers only; human-graded |
+| Phase | Model | Method | Accuracy | Refusal accuracy | Peak GPU memory | Training time |
+|---|---|---|---|---|---|---|
+| 2 | Small model (SmolLM2-135M), base | No training | 31.7% | 16.7% | — | — |
+| 2 | Small model + continued pretraining | Full fine-tuning | 8.3% | 0.0% | not recorded | 27.9 min |
+| 2 | Small model + continued pretraining + SFT | Full fine-tuning | 38.3% | 16.7% | not recorded | 1.7 min |
+| 3 | Larger model (SmolLM2-1.7B-Instruct), zero-shot | No training | 10.0%* | 0.0% | — | — |
+| 3 | Larger model, 3-shot prompt | No training | 28.3%* | 50.0% | — | — |
+| 3 | Larger model + SFT | LoRA (16-bit base) | 50.0%* | 50.0% | 3.76 GB | 4.8 min |
+| 3 | Larger model + SFT | QLoRA (4-bit base) | 28.3%* | 83.3% | 1.60 GB | 5.9 min |
+| 3 | Larger model + SFT | QLoRA with Unsloth | 31.7%* | 83.3% | 5.16 GB | 3.2 min |
+
+\* provisional (keyword rubric) until hand-graded: zero-shot: 18 answers not hand-graded yet; few-shot: 18 answers not hand-graded yet; lora: 18 answers not hand-graded yet; qlora: 18 answers not hand-graded yet; unsloth: 18 answers not hand-graded yet

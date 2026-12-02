@@ -1,0 +1,11 @@
+{
+  "run_deployed": "lora",
+  "llama_cpp_commit": "ee46715",
+  "quant": "Q4_K_M",
+  "merged_fp16_gb": 3.190855696797371,
+  "gguf_f16_gb": 3.1895337402820587,
+  "gguf_q4_gb": 0.9831128418445587,
+  "gguf_file": "supportpilot-Q4_K_M.gguf",
+  "merge_check_same": 5,
+  "merge_check_n": 5
+}

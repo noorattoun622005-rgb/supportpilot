@@ -1,6 +1,5 @@
 FROM ./supportpilot-Q4_K_M.gguf
-# ChatML, the template SmolLM2-Instruct was fine-tuned with. Written over .Messages so earlier turns of a
-# conversation (multi-turn test questions) are kept, exactly as apply_chat_template builds them.
+# ChatML, the template SmolLM2-Instruct was fine-tuned with (over .Messages, so earlier turns are kept)
 TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
 {{ .Content }}<|im_end|>
 {{ end }}<|im_start|>assistant

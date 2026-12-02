@@ -1,0 +1,18 @@
+{
+  "lora": {
+    "weights_gb": 3.1876869201660156,
+    "lora_and_adam_gb": 0.26953125,
+    "activations_gb": 0.3973388671875,
+    "overhead_gb": 0.5,
+    "estimate_gb": 4.354557037353516,
+    "assumed_seq_len": 217
+  },
+  "qlora": {
+    "weights_gb": 0.8766139030456543,
+    "lora_and_adam_gb": 0.26953125,
+    "activations_gb": 0.3973388671875,
+    "overhead_gb": 0.5,
+    "estimate_gb": 2.043484020233154,
+    "assumed_seq_len": 217
+  }
+}
