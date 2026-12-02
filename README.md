@@ -73,8 +73,13 @@ overlap audit, error analysis and loss curves: [`results/phase2/`](results/phase
 591 SFT pairs are converted to the messages format (`src/chat.py`) with one system prompt (in `config.yaml`) that is
 also used for scoring and in the `Modelfile`. Same 533 / 58 split as Phase 2; loss on the assistant answer only.
 
-On Kaggle, run [`notebooks/run_phase3_kaggle.ipynb`](notebooks/run_phase3_kaggle.ipynb) (*GPU T4 x1*, *Internet On*,
-secret `HF_TOKEN`, ≈75 min). It runs:
+**Two equivalent ways to run it on Kaggle** (*GPU T4 x2* — only the first T4 is used —, *Internet On*, secret
+`HF_TOKEN`, ≈80 min):
+
+* [`notebooks/phase3.ipynb`](notebooks/phase3.ipynb) — the whole of Phase 3 as explicit Python cells, with the outputs
+  of our run (data and chat template, masking, memory estimates, LoRA and QLoRA training, cost table, scoring, merge,
+  GGUF, Unsloth).
+* [`notebooks/run_phase3_kaggle.ipynb`](notebooks/run_phase3_kaggle.ipynb) — runs the scripts:
 
 ```bash
 python train_lora.py --smoke && python train_lora.py --4bit --smoke   # 60-step smoke tests
@@ -131,7 +136,7 @@ score.py                          scores any model (Phase 2 models, Phase 3 mode
 src/                              config, data preparation, chat templates (template.py: Phase 2, chat.py: Phase 3),
                                   model loading and generation, training helpers, LoRA helpers, scoring
 tools/                            phase3_grading.py, scoreboard.py; Phase 2: build_sft_pairs.py, handbook.py
-notebooks/                        phase2.ipynb, run_on_kaggle*.ipynb (Phase 2), run_phase3_kaggle.ipynb (Phase 3),
+notebooks/                        phase2.ipynb, run_on_kaggle*.ipynb (Phase 2), phase3.ipynb, run_phase3_kaggle.ipynb (Phase 3),
                                   hf_upload_to_org.ipynb, hf_check_from_hub.ipynb
 data/                             guidelines.json, kb.json, policy_handbook.jsonl, sft_pairs.jsonl, cpt/ (corpus sample)
 tests/test_questions.csv          the 30 test questions (unchanged since Phase 2)
