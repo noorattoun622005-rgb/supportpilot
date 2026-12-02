@@ -1,0 +1,11 @@
+{
+  "model": "lora",
+  "wrong_answers": 19,
+  "counts": {
+    "missing knowledge": 8,
+    "refusal error": 5,
+    "forgetting": 3,
+    "memorization": 2,
+    "format": 1
+  }
+}
