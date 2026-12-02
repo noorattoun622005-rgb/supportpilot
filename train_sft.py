@@ -5,8 +5,8 @@
     python train_sft.py --push     # also upload the best checkpoint to the Hugging Face Hub (needs HF_TOKEN)
 
 Loss on answer tokens only (prompt labels = -100), 10% of the pairs for validation (split by paraphrase group),
-early stopping. Outputs: checkpoints/sft/epoch-k/, checkpoints/sft/best/, results/sft_info.json,
-results/sft_test_overlap_audit.csv, figures/sft_loss.png.
+early stopping. Outputs: checkpoints/sft/epoch-k/, checkpoints/sft/best/, results/phase2/sft_info.json,
+results/phase2/sft_test_overlap_audit.csv, results/phase2/figures/sft_loss.png.
 """
 import argparse
 import json
@@ -33,7 +33,7 @@ def main():
     work = cfg["work"]
 
     pairs, tests = load_pairs(cfg), load_tests(cfg)
-    check_overlap(pairs, tests, work / "results/sft_test_overlap_audit.csv")
+    check_overlap(pairs, tests, work / "results/phase2/sft_test_overlap_audit.csv")
 
     start = resolve(cfg, "cpt")                       # best continued-pretraining checkpoint
     tok = load_tokenizer(cfg["base_model"])
@@ -63,9 +63,9 @@ def main():
             "passes": trainer.state.epoch, "best_val_loss": trainer.state.best_metric,
             "best_step": getattr(trainer.state, "best_global_step", None), "minutes": (time.time() - t0) / 60,
             "log_history": trainer.state.log_history}
-    json.dump(info, open(work / "results/sft_info.json", "w"), indent=1)
+    json.dump(info, open(work / "results/phase2/sft_info.json", "w"), indent=1)
     plot_history(info["log_history"], info["best_step"],
-                 f"SFT on {len(sft_train)} pairs (loss on answer tokens), lr {cfg['sft']['lr']}", work / "figures/sft_loss.png")
+                 f"SFT on {len(sft_train)} pairs (loss on answer tokens), lr {cfg['sft']['lr']}", work / "results/phase2/figures/sft_loss.png")
     print(f"{info['passes']:.2f} passes; best validation loss {info['best_val_loss']:.4f} at step {info['best_step']}")
 
     if args.push:

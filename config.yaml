@@ -1,4 +1,4 @@
-# All settings of Phase 2 in one place (read by train_cpt.py, train_sft.py and score.py).
+# All settings in one place. Phase 2: train_cpt.py, train_sft.py. Phase 3: train_lora.py, train_unsloth.py, merge_and_convert.py. Both: score.py.
 seed: 42
 base_model: HuggingFaceTB/SmolLM2-135M      # allowed by the brief
 
@@ -16,9 +16,9 @@ paths:
   handbook: data/policy_handbook.jsonl
   sft_pairs: data/sft_pairs.jsonl
   tests: tests/test_questions.csv
-  human_grades: results/grading/human_grades.csv
+  human_grades: results/phase2/grading/human_grades.csv
   abcd_url: https://raw.githubusercontent.com/asappresearch/abcd/master/data/abcd_v1.1.json.gz
-  work: .                                   # outputs: checkpoints/, results/, figures/, data/cpt/
+  work: .                                   # outputs: checkpoints/, results/, data/cpt/
 
 data:
   heldout_frac: 0.10        # held-out documents, perplexity only (never trained on)
@@ -52,3 +52,32 @@ sft:
 gen:                         # identical for every model: greedy decoding
   max_new_tokens: 128
   repetition_penalty: 1.0
+
+# ---------------------------------------------------------------- Phase 3: LoRA, QLoRA, Unsloth, local deployment
+phase3:
+  model: HuggingFaceTB/SmolLM2-1.7B-Instruct    # recommended default; ChatML template; same model for every run
+  hub_org: supportpilot                         # private Hugging Face organization; a-mustafa has read access
+  repos: {lora: supportpilot-lora, qlora: supportpilot-qlora, unsloth: supportpilot-unsloth, gguf: supportpilot-gguf}
+  # One system prompt for training, scoring and the laptop model (Modelfile SYSTEM), so all runs see the same input.
+  system_prompt: >-
+    You are a customer support agent for AcmeCorp. Answer using AcmeCorp support policy. If the policy does not
+    cover the question, or it needs live account data or a promise, say that you don't have that information.
+  few_shot_ids: [sft-0149, sft-0231, sft-0552]  # 3 SFT pairs (a fact, a yes/no scenario, a refusal); never test questions
+  lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: all-linear}
+  train:
+    lr: 2.0e-4
+    warmup_ratio: 0.10
+    scheduler: cosine
+    batch_size: 2
+    grad_accum: 8               # effective batch 16
+    epochs: 3
+    max_length: 1024            # longest example is under 200 tokens, so nothing is cut
+    eval_steps: 25
+    val_frac: 0.10              # same split as Phase 2 (by paraphrase group): 533 train / 58 validation
+    smoke_steps: 60
+  gen: {max_new_tokens: 128, temperature: 0}   # same as Phase 2
+  gguf: {quant: Q4_K_M}         # llama.cpp from GitHub; the commit used is saved in results/phase3/gguf_info.json
+  local_api:
+    ollama: http://localhost:11434/v1
+    lmstudio: http://localhost:1234/v1
+    model_name: supportpilot-model

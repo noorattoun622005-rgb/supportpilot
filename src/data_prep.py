@@ -123,7 +123,7 @@ def split_documents(docs, cfg):
 
 def build_corpus(cfg, tokenizer=None):
     """Returns train_texts (policy documents repeated in train only), val_texts, held_texts and saves the
-    cleaned splits to data/cpt/ plus corpus statistics to results/corpus_stats.csv."""
+    cleaned splits to data/cpt/ plus corpus statistics to results/phase2/corpus_stats.csv."""
     guidelines = json.load(open(path(cfg, "guidelines")))
     kb = json.load(open(path(cfg, "kb")))
     handbook = [json.loads(l) for l in open(path(cfg, "handbook"))]
@@ -158,7 +158,7 @@ def build_corpus(cfg, tokenizer=None):
             {"split": "validation (early stopping)", "documents": len(val_docs), "tokens": count(val_texts)},
             {"split": "held-out 10% (perplexity)", "documents": len(held_docs), "tokens": count(held_texts)},
         ])
-        stats.to_csv(cfg["work"] / "results/corpus_stats.csv", index=False)
+        stats.to_csv(cfg["work"] / "results/phase2/corpus_stats.csv", index=False)
         print(stats.to_string(index=False))
     return train_texts, val_texts, held_texts
 

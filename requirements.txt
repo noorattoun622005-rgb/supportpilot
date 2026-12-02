@@ -1,8 +1,15 @@
+# Phase 2 + Phase 3 (training on a GPU)
 torch>=2.3
 transformers>=4.46
 accelerate>=0.30
+peft>=0.13
+bitsandbytes>=0.43        # QLoRA (4-bit NF4); GPU only
+huggingface_hub
 pandas
 scikit-learn
 matplotlib
 openpyxl
 pyyaml
+requests                  # score.py --api: the laptop model through Ollama / LM Studio
+psutil                    # records the laptop's RAM
+# Unsloth (Phase 3, Part B) is installed separately in the Kaggle notebook: it needs specific library versions.

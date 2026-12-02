@@ -2,7 +2,7 @@
 
 * Exact cases (yes/no or a number): first word (or first number) of the answer vs. gold_short.
 * Refusal cases: 1 if the model declines, else 0.
-* Longer answers: the two graders' final grade (results/grading/human_grades.csv), used only when the model's
+* Longer answers: the two graders' final grade (results/phase2/grading/human_grades.csv), used only when the model's
   answer is identical to the answer that was graded. A new answer gets the provisional keyword rubric and is
   flagged for grading.
 """

@@ -6,8 +6,10 @@ from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList
 
-from .config import DEVICE, ROOT
+from .config import ROOT
 from .template import STOP_STRINGS, build_prompt
+
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
 def resolve(cfg, name):

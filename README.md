@@ -1,23 +1,32 @@
-# Phase 2 — Train a Small Model and Evaluate It (ABCD / AcmeCorp support)
+# SupportPilot — a customer-support assistant built on ABCD (AcmeCorp)
 
 **Team:** Noor Attoun · Shahd Al-Omari · Faten Jadou · Yaqeen Ziad
-**Course:** Building LLM Systems — Team Project, Phase 2 · **Tag:** `phase-2`
-**Report:** [`report/Phase2_Report.pdf`](report/Phase2_Report.pdf) (4 pages)
+**Course:** Building LLM Systems — Team Project · **Tags:** `phase-2`, `phase-3`
+**Reports:** [Phase 2](report/Phase2_Report.pdf) · [Phase 3](report/Phase3_Report.pdf)
 
-We trained **SmolLM2-135M** in two stages on the ABCD v1.1 customer-support data — continued pretraining on the
-domain text, then supervised fine-tuning (SFT) on 591 question–answer pairs — and scored the base, CPT and SFT
-models on our 30 test questions.
+One product built over the course phases, always scored on the same 30 test questions
+([`tests/test_questions.csv`](tests/test_questions.csv), 6 of them should be refused):
 
-## Results
+| Phase | What we built | Code |
+|---|---|---|
+| 2 | Trained **SmolLM2-135M** ourselves: continued pretraining on 2.7M tokens of ABCD text, then full SFT on 591 question–answer pairs | `train_cpt.py`, `train_sft.py` |
+| 3 | Fine-tuned **SmolLM2-1.7B-Instruct** with **LoRA** (16-bit base) and **QLoRA** (4-bit base), repeated QLoRA with **Unsloth**, merged the best adapter, converted it to a **Q4_K_M GGUF** file and ran it on a laptop with **Ollama** | `train_lora.py`, `train_unsloth.py`, `merge_and_convert.py`, `Modelfile` |
 
-| Version | Held-out perplexity | Accuracy | Refusal accuracy | Avg. latency (s) | Notes |
-|---|---|---|---|---|---|
-| Small model, base | 14.93 | 31.7% | 16.7% | 0.58 | SmolLM2-135M, no training |
-| + continued pretraining | 3.28 | 8.3% | 0.0% | 0.63 | 3 passes, lr 1e-4, 512-token blocks, policy docs ×5 |
-| + SFT | 4.52 | **38.3%** | 16.7% | 1.11 | 591 pairs (533/58), 2.5 passes, lr 5e-5, loss on answers only |
+All results: [`SCOREBOARD.md`](SCOREBOARD.md) (Phase 2 rows as reported in Phase 2, Phase 3 rows below them).
 
-Accuracy: exact match for the 12 short answers, two human graders (1 / 0.5 / 0) for the 18 long answers.
-First-round grader agreement **49/54 = 90.7%, Cohen's κ = 0.742**. Full table: [`SCOREBOARD.md`](SCOREBOARD.md).
+## Models (private repositories of our Hugging Face organization `supportpilot`)
+
+| Model | Link |
+|---|---|
+| Phase 2 — continued pretraining | [`supportpilot/supportpilot-cpt`](https://huggingface.co/supportpilot/supportpilot-cpt) |
+| Phase 2 — SFT | [`supportpilot/supportpilot-sft`](https://huggingface.co/supportpilot/supportpilot-sft) |
+| Phase 3 — LoRA adapter | [`supportpilot/supportpilot-lora`](https://huggingface.co/supportpilot/supportpilot-lora) |
+| Phase 3 — QLoRA adapter | [`supportpilot/supportpilot-qlora`](https://huggingface.co/supportpilot/supportpilot-qlora) |
+| Phase 3 — QLoRA with Unsloth | [`supportpilot/supportpilot-unsloth`](https://huggingface.co/supportpilot/supportpilot-unsloth) |
+| Phase 3 — laptop model (GGUF + Modelfile) | [`supportpilot/supportpilot-gguf`](https://huggingface.co/supportpilot/supportpilot-gguf) |
+
+Every repository has a model card (base model, training data, settings, scores). No weights, GGUF files or tokens
+are in Git; the only secret is `HF_TOKEN` (see [`.env.example`](.env.example)), kept in Kaggle secrets.
 
 ## Team and roles
 
@@ -28,88 +37,106 @@ First-round grader agreement **49/54 = 90.7%, Cohen's κ = 0.742**. Full table: 
 | Faten Jadou | Corpus | Prepared the CPT corpus (cleaning, PII placeholders, document-level splits) |
 | Yaqeen Ziad | Test set and results | Revised the 30 test questions from v1 to v2, built the scoreboard, tables and figures |
 
-All four members hand-checked 15 SFT pairs each (`results/sft_hand_check_graded.xlsx`).
-
-## Code
-
-The pipeline exists in two equivalent forms, built from the same code, settings and seed:
-
-* **Scripts** (the layout of the brief): `config.yaml` → `train_cpt.py` → `train_sft.py` → `score.py`, with the shared
-  code in `src/`.
-* **One notebook** with the outputs of our final run: [`notebooks/phase2.ipynb`](notebooks/phase2.ipynb), section by
-  section (corpus, test set and SFT pairs, template and scoring, base model, CPT, SFT, scoreboard, human grading,
-  error analysis).
-
-| File | What it does |
-|---|---|
-| `config.yaml` | every setting: model names, data splits, training settings, generation settings, seed 42 |
-| `train_cpt.py` | builds the cleaned corpus (held-out 10% by document), held-out perplexity before → after, continued pretraining with early stopping, a checkpoint per pass, loss curve |
-| `train_sft.py` | overlap check against the test set, ABCD dialogue template, loss on answer tokens only, 10% validation, early stopping, loss curve |
-| `score.py` | runs the base, CPT and SFT models on the 30 test questions through **one** function (`src/models.generate_answer`) with the same settings, scores them, writes `results/results_<model>.csv` and `SCOREBOARD.md` |
-| `src/` | `config.py` (settings, seed), `data_prep.py` (cleaning, PII placeholders, splits, SFT pairs, overlap check), `template.py` (chat template, answer-only labels), `models.py` (loading, generation, perplexity), `training.py` (Trainer settings, checkpoints, plots), `scoring.py` (exact match, refusal check, human grades) |
-
-**Scoring.** Short answers: exact match on the first word or number. Longer answers: the final grade of our two
-graders (`results/grading/human_grades.csv`), applied only when the model's answer is identical to the graded one; a
-new answer is scored by the provisional keyword rubric and flagged for grading.
-
-## How to train and score
-
-Setup: `pip install -r requirements.txt` (Python 3.10+, a GPU for training). On Kaggle (free T4 GPU) upload this
-folder as a Dataset and run [`notebooks/run_on_kaggle.ipynb`](notebooks/run_on_kaggle.ipynb); with *Internet: On* and an
-`HF_TOKEN` secret it runs these commands:
+## Setup
 
 ```bash
-python train_cpt.py --push      # continued pretraining, ~30 min on a T4  (--quick: 5% of the data, 30 steps)
-python train_sft.py --push      # SFT, ~2 min                            (--quick)
-python score.py                 # all three models on the 30 test questions -> results/, SCOREBOARD.md
+pip install -r requirements.txt      # Python 3.10+; training needs one GPU (we used a free Kaggle T4)
+```
+
+All settings are in [`config.yaml`](config.yaml) (seed 42): Phase 2 at the top, Phase 3 under `phase3:`.
+
+## Scoring (every phase, every model)
+
+`score.py` sends every model the same 30 questions with greedy decoding (temperature 0) and at most 128 new tokens,
+and saves one results file per model (question, expected answer, model answer, score, note).
+**Short answers (12):** exact match on the first word or number. **Longer answers (18):** graded 1 / 0.5 / 0 by two
+team members, each alone and without seeing which model wrote the answer; disagreements settled together; first-round
+agreement reported. A grade is applied only when the model's answer is word for word the graded one.
+
+## Phase 2 — the small model
+
+```bash
+python train_cpt.py --push      # continued pretraining, ~30 min on a T4   (--quick: 5% of the data, 30 steps)
+python train_sft.py --push      # SFT on the 591 pairs, ~2 min             (--quick)
+python score.py                 # base, cpt, sft on the 30 questions -> results/phase2/
 python score.py --ask SP-07 SP-25   # the same questions answered by the three models, side by side
 ```
 
-The ABCD conversations are downloaded from the official GitHub release. A sample of the cleaned corpus is in
-`data/cpt/` (`train_sample.jsonl`, and the full `validation.jsonl` and `heldout.jsonl`).
+The ABCD conversations are downloaded from the official GitHub release; a sample of the cleaned corpus is in
+`data/cpt/`. Whole pipeline with outputs: [`notebooks/phase2.ipynb`](notebooks/phase2.ipynb); scripts run on Kaggle:
+[`notebooks/run_on_kaggle_output.ipynb`](notebooks/run_on_kaggle_output.ipynb). Grades, hand check of 60 SFT pairs,
+overlap audit, error analysis and loss curves: [`results/phase2/`](results/phase2).
+
+## Phase 3 — LoRA, QLoRA, Unsloth and the laptop model
+
+**Model:** `HuggingFaceTB/SmolLM2-1.7B-Instruct`, with its own ChatML chat template (not the Phase 2 template). The
+591 SFT pairs are converted to the messages format (`src/chat.py`) with one system prompt (in `config.yaml`) that is
+also used for scoring and in the `Modelfile`. Same 533 / 58 split as Phase 2; loss on the assistant answer only.
+
+On Kaggle, run [`notebooks/run_phase3_kaggle.ipynb`](notebooks/run_phase3_kaggle.ipynb) (*GPU T4 x1*, *Internet On*,
+secret `HF_TOKEN`, ≈75 min). It runs:
+
+```bash
+python train_lora.py --smoke && python train_lora.py --4bit --smoke   # 60-step smoke tests
+python train_lora.py --push              # LoRA: fp16 base, r=16, alpha=32, dropout 0.05, all linear layers, lr 2e-4
+python train_lora.py --4bit --push       # QLoRA: identical, only the base model is loaded in 4-bit NF4
+python score.py --phase 3 --models zero-shot few-shot lora qlora
+python merge_and_convert.py --run lora --push    # merge into fp16, check answers, F16 GGUF -> Q4_K_M, upload
+python train_unsloth.py --push           # QLoRA with Unsloth: same model, data, rank, lr, batch, number of steps
+python score.py --phase 3 --models unsloth
+python tools/scoreboard.py               # SCOREBOARD.md, cost table, LoRA-vs-QLoRA and laptop-vs-16-bit lists
+```
+
+Each run writes `results/phase3/cost_<run>.json` with the **memory estimate made before training** (Chapter 2,
+slides 44–45), trainable parameters, peak GPU memory (`torch.cuda.max_memory_allocated`, reset before loading the
+model), wall-clock training time, adapter size on disk and the best validation loss; and a loss curve in
+`results/phase3/figures/`. Each training runs in its own process so the peak memory belongs to that run.
+
+### Running the model on a laptop (Windows, Ollama)
+
+1. Install Ollama from <https://ollama.com/download>.
+2. From [`supportpilot/supportpilot-gguf`](https://huggingface.co/supportpilot/supportpilot-gguf) download
+   `supportpilot-Q4_K_M.gguf` and `Modelfile` into one folder (signed in to Hugging Face, the repository is private).
+3. In that folder:
+   ```
+   ollama create supportpilot-model -f Modelfile
+   ollama run supportpilot-model --verbose
+   ```
+   `--verbose` prints the speed (eval rate, tokens/s). The Modelfile uses ChatML, our system prompt, stop token
+   `<|im_end|>` and temperature 0.
+4. Score it through Ollama's OpenAI-compatible API (`http://localhost:11434/v1`), from this repository:
+   ```
+   pip install pandas pyyaml requests psutil openpyxl
+   python score.py --phase 3 --models gguf --api ollama
+   ```
+   This writes `results/phase3/results_gguf.csv` and `summary_gguf.json` (speed and the laptop's processor and RAM).
+
+### Hand grading and the scoreboard
+
+```bash
+python tools/phase3_grading.py make     # blind sheets for the two graders (identical answers graded once)
+python tools/phase3_grading.py apply    # agreement + Cohen's kappa, disagreements to settle, human_grades.csv
+python tools/scoreboard.py
+```
 
 ## Repository
 
 ```
-report/Phase2_Report.pdf          the report (4 pages)
-README.md, SCOREBOARD.md, config.yaml, requirements.txt, .env.example
-train_cpt.py, train_sft.py, score.py, src/
-notebooks/phase2.ipynb            the whole pipeline in one notebook, with outputs
-notebooks/run_on_kaggle.ipynb     runs the three scripts on Kaggle (run_on_kaggle_output.ipynb = our run, with outputs)
-notebooks/hf_upload_to_org.ipynb  uploads both models to the team organization; hf_check_from_hub.ipynb loads them back
-tests/test_questions.csv          30 test cases (v2, used for scoring)
-tests/test_questions_v1_original.csv, build_test_v2.py   v1 and the v1 -> v2 changes
-data/guidelines.json, kb.json     ABCD v1.1 documents
-data/cpt/                         cleaned corpus: train sample, validation and held-out splits
-data/sft_pairs.jsonl              591 SFT pairs           data/policy_handbook.jsonl   42 handbook entries
-data/grading/grader_A_round1.xlsx, grader_B_round1.xlsx   the two graders' first-round sheets
-results/results_{base,cpt,sft}.csv     every answer of every model with its score (one file per model)
-results/grading/                  agreement.json, disagreements.xlsx, final_grades.csv, human_grades.csv
-results/sft_hand_check_graded.xlsx     60 SFT pairs checked by hand
-results/sft_test_overlap_audit.csv     nearest SFT question for each test question
-results/error_analysis_reviewed.xlsx, error_counts.json   causes of the 19 wrong SFT answers
-results/cpt_info.json, sft_info.json, cpt_samples.csv, corpus_stats.csv
-figures/                          cpt_loss.png, sft_loss.png (loss curves), error_causes.png
-tools/                            build_sft_pairs.py, handbook.py (+ _v1_pairs.py, used by build_sft_pairs.py)
+README.md, SCOREBOARD.md, config.yaml, requirements.txt, .env.example, Modelfile
+train_cpt.py, train_sft.py        Phase 2: continued pretraining, SFT of the small model
+train_lora.py                     Phase 3: LoRA and QLoRA (--4bit)
+train_unsloth.py                  Phase 3: QLoRA with Unsloth
+merge_and_convert.py              Phase 3: merge the adapter, make the GGUF file
+score.py                          scores any model (Phase 2 models, Phase 3 models, the laptop model through its API)
+src/                              config, data preparation, chat templates (template.py: Phase 2, chat.py: Phase 3),
+                                  model loading and generation, training helpers, LoRA helpers, scoring
+tools/                            phase3_grading.py, scoreboard.py; Phase 2: build_sft_pairs.py, handbook.py
+notebooks/                        phase2.ipynb, run_on_kaggle*.ipynb (Phase 2), run_phase3_kaggle.ipynb (Phase 3),
+                                  hf_upload_to_org.ipynb, hf_check_from_hub.ipynb
+data/                             guidelines.json, kb.json, policy_handbook.jsonl, sft_pairs.jsonl, cpt/ (corpus sample)
+tests/test_questions.csv          the 30 test questions (unchanged since Phase 2)
+results/phase2/                   Phase 2 results files, grades, error analysis, figures/ (loss curves)
+results/phase3/                   cost files and cost table, one results file per model, grading/, figures/,
+                                  merge check, GGUF info, LoRA-vs-QLoRA and laptop-vs-16-bit lists, error analysis
+report/                           Phase2_Report.pdf, Phase3_Report.pdf
 ```
-
-## Checkpoints and keys
-
-Checkpoints are not in Git. The continued-pretrained and SFT models are on the Hugging Face Hub, as private
-repositories of our team organization **`supportpilot`**:
-
-- **[`supportpilot/supportpilot-cpt`](https://huggingface.co/supportpilot/supportpilot-cpt)** — after continued pretraining
-- **[`supportpilot/supportpilot-sft`](https://huggingface.co/supportpilot/supportpilot-sft)** — after SFT
-
-Each repository has the tokenizer with our chat template (the ABCD dialogue format: `Customer support conversation.` /
-`Customer: <question>` / `Agent:`) and a model card with the base model, training data, training settings and scores.
-They were uploaded with `push_to_hub` from Kaggle ([`notebooks/hf_upload_to_org.ipynb`](notebooks/hf_upload_to_org.ipynb)) and loaded
-back from the Hub in a fresh notebook that generates one answer per model ([`notebooks/hf_check_from_hub.ipynb`](notebooks/hf_check_from_hub.ipynb)).
-`score.py` loads them from
-there when `checkpoints/` is not present (set `HF_TOKEN`).
-
-The Hub checkpoints come from our run of the scripts ([`notebooks/run_on_kaggle_output.ipynb`](notebooks/run_on_kaggle_output.ipynb)).
-That run reproduced every number in the scoreboard (perplexity 14.93 / 3.28 / 4.52, accuracy 31.7% / 8.3% / 38.3%).
-53 of the 54 hand-graded answers came out word for word the same; the SFT answer to SP-22 changed wording
-("Order Received or In Transit" instead of "Out for Delivery or Delivered") and still invents an order status. No keys are committed: the only secret is `HF_TOKEN`
-(see `.env.example`), kept in Kaggle secrets or an environment variable.

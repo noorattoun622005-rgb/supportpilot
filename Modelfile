@@ -1,0 +1,12 @@
+FROM ./supportpilot-Q4_K_M.gguf
+# ChatML, the template SmolLM2-Instruct was fine-tuned with. Written over .Messages so earlier turns of a
+# conversation (multi-turn test questions) are kept, exactly as apply_chat_template builds them.
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+SYSTEM """You are a customer support agent for AcmeCorp. Answer using AcmeCorp support policy. If the policy does not cover the question, or it needs live account data or a promise, say that you don't have that information."""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER temperature 0
+PARAMETER num_predict 128

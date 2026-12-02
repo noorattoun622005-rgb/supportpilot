@@ -4,8 +4,8 @@
     python train_cpt.py --quick    # pipeline test: 5% of the data, 30 steps
     python train_cpt.py --push     # also upload the best checkpoint to the Hugging Face Hub (needs HF_TOKEN)
 
-Outputs: checkpoints/cpt/epoch-k/ (one per pass), checkpoints/cpt/best/, results/cpt_info.json,
-results/cpt_samples.csv, figures/cpt_loss.png, held-out perplexity before -> after.
+Outputs: checkpoints/cpt/epoch-k/ (one per pass), checkpoints/cpt/best/, results/phase2/cpt_info.json,
+results/phase2/cpt_samples.csv, results/phase2/figures/cpt_loss.png, held-out perplexity before -> after.
 """
 import argparse
 import json
@@ -64,11 +64,11 @@ def main():
     info = {"passes": trainer.state.epoch, "best_val_loss": trainer.state.best_metric,
             "best_step": getattr(trainer.state, "best_global_step", None), "minutes": (time.time() - t0) / 60,
             "perplexity_before": ppl_before, "perplexity_after": ppl_after, "log_history": trainer.state.log_history}
-    json.dump(info, open(work / "results/cpt_info.json", "w"), indent=1)
+    json.dump(info, open(work / "results/phase2/cpt_info.json", "w"), indent=1)
     plot_history(info["log_history"], info["best_step"],
-                 f"Continued pretraining — {cfg['base_model'].split('/')[-1]}, lr {cfg['cpt']['lr']}", work / "figures/cpt_loss.png")
+                 f"Continued pretraining — {cfg['base_model'].split('/')[-1]}, lr {cfg['cpt']['lr']}", work / "results/phase2/figures/cpt_loss.png")
     samples["after CPT"] = complete(model, tok, SAMPLE_PROMPTS)
-    samples.to_csv(work / "results/cpt_samples.csv", index=False)
+    samples.to_csv(work / "results/phase2/cpt_samples.csv", index=False)
 
     print(f"{info['passes']:.2f} passes; best validation loss {info['best_val_loss']:.4f} at step {info['best_step']}; "
           f"{info['minutes']:.1f} min")
