@@ -1,6 +1,6 @@
 comparison,difference_pts,ci95_low,ci95_high,questions_lora_better,questions_other_better
 LoRA vs Phase 2 SFT (135M),5.0,-15.0,25.0,7,6
 LoRA vs 3-shot prompt,10.0,-8.3,28.3,7,3
-LoRA vs zero-shot,18.3,-3.3,38.3,9,3
-LoRA vs QLoRA,15.0,-6.7,36.7,11,5
+LoRA vs zero-shot,18.3,-3.3,38.4,9,3
+LoRA vs QLoRA,15.0,-8.3,36.7,11,5
 LoRA vs laptop GGUF,3.3,-10.0,16.7,4,3
