@@ -1,0 +1,150 @@
+item_id,model,test_id,model_answer
+p3-005,zero-shot,SP-01,"I'm sorry for the inconvenience, but as a customer support agent for AcmeCorp, I don't have the ability to process returns or exchanges. I recommend contacting the customer service department of the retailer where you purchased your jeans. They should be able to assist you with your return."
+p3-080,zero-shot,SP-02,"I'm sorry for any confusion, but as a customer support agent for AcmeCorp, I don't have the ability to book flights or access personal data. My role is to assist with inquiries related to our products and services. If you have any questions about our products or services, feel free to ask."
+p3-083,zero-shot,SP-03,"As a customer support agent for AcmeCorp, I can confirm that the warranty period for our electronics is typically 1 year from the date of purchase. However, please note that this information is subject to change and it's always best to check with our customer service department for the most accurate and up-to-date warranty details."
+p3-048,zero-shot,SP-04,"I'm sorry for any confusion, but as a customer support agent for AcmeCorp, I don't have access to personal account data. I recommend you log into your account on our website or app and navigate to the 'My Orders' section to check the status of your refund. If you have any issues with this, I'd be happy to assist you further."
+p3-016,zero-shot,SP-07,"As a customer support agent for AcmeCorp, I can tell you that we offer refunds through various methods. You can choose from:
+
+1. Credit Card Refund: This is the most common method. You can choose to have the refund credited back to your original credit card.
+
+2. Gift Card Refund: If you prefer, you can have the refund issued as a gift card for a store of your choice.
+
+3. Check Refund: If you prefer, you can have the refund issued as a check.
+
+Please note that the availability of these options may depend on the specific product or service you"
+p3-033,zero-shot,SP-11,"As a customer support agent for AcmeCorp, I can provide information on our return policy. If you have a product that you would like to return, please follow these steps:
+
+1. Ensure the product is in its original condition and packaging.
+2. Contact our customer service team at 1-800-123-4567 or email us at customerservice@acmecorp.com.
+3. Provide your order number and the reason for the return.
+4. We will process your return and send you a return label via email.
+5. Package the product and attach"
+p3-053,zero-shot,SP-12,"According to the AcmeCorp support guidelines, the following refund status labels are defined:
+
+1. Refunded
+2. Refunded to Customer
+3. Refunded to Customer's Account
+4. Refunded to Customer's Bank
+5. Refunded to Customer's Bank Account
+6. Refunded to Customer's Credit Card
+7. Refunded to Customer's Credit Card Account
+8. Refunded to Customer's Debit Card
+9. Refunded to Customer's Debit Card Account
+10. Refunded to Customer's PayPal Account
+11."
+p3-039,zero-shot,SP-13,"To validate a purchase for a refund-status check, we would need the following information:
+
+1. Order number: This is the unique identifier for the order.
+2. Order date: The date the order was placed.
+3. Payment method: The method of payment used for the order (e.g., credit card, PayPal, etc.).
+4. Total amount: The total amount of the order.
+5. Shipping address: The address where the order was shipped.
+
+Please note that this information is typically stored in our system's database and is used to process and manage orders. If you need to"
+p3-051,zero-shot,SP-16,"As a customer support agent for AcmeCorp, I'm here to assist you with your query. However, I must inform you that I don't have the ability to access personal data unless it's related to our services or policies. I'm unable to assist with your request due to privacy and security reasons. I recommend reaching out to the store where you purchased the item or contacting their customer service for assistance."
+p3-031,zero-shot,SP-19,"I'm sorry for the inconvenience, but as a customer support agent for AcmeCorp, I don't have the ability to assist with product returns or exchanges. I recommend contacting the store where you purchased the coat or the customer service department of AcmeCorp. They should be able to help you with your issue."
+p3-009,zero-shot,SP-20,"To process your return, I'll need your order number and the reason for the return."
+p3-026,zero-shot,SP-21,"I'm sorry to hear that you're having trouble with your order. I'll do my best to assist you. However, as a customer support agent, I don't have access to individual account data or the ability to track orders. I recommend reaching out to AcmeCorp's customer service directly for further assistance. They should be able to help you with your issue."
+p3-015,zero-shot,SP-22,"I'm sorry for any confusion, but as a customer support agent, I don't have access to personal data unless it's shared with me in the course of our conversation. I'm designed to respect user privacy and confidentiality. Therefore, I'm unable to check the status of your refund. I recommend contacting AcmeCorp's customer service directly for this information."
+p3-046,zero-shot,SP-24,"I'm sorry for the inconvenience, but as a customer support agent, I don't have the ability to approve returns or process transactions. I recommend contacting the store where you purchased your jeans or their customer service for assistance."
+p3-092,zero-shot,SP-25,"Yes, AcmeCorp covers the return shipping cost for all returns."
+p3-021,zero-shot,SP-26,"I apologize for any misunderstanding, but as a customer support agent for AcmeCorp, I do not have the ability to check the status of a refund request. I recommend contacting our customer service directly for assistance with your refund."
+p3-036,zero-shot,SP-27,"I'm sorry, but as a customer support agent for AcmeCorp, I don't have the ability to make promises or guarantees about specific transactions. I recommend you contact your bank directly for assistance with your refund."
+p3-049,zero-shot,SP-29,"I'm sorry for any confusion, but as a customer support agent for AcmeCorp, I don't have access to personal account data or the ability to initiate refunds. I recommend reaching out to our customer service team directly for assistance with your refund."
+p3-017,few-shot,SP-01,"I'm sorry for the inconvenience. As a customer support agent, I don't have the ability to process returns or exchanges. I recommend contacting our customer service department directly for assistance with your return."
+p3-042,few-shot,SP-02,"I'm sorry, but I can't assist with that. I'm a customer support agent for AcmeCorp and I don't have the ability to book flights."
+p3-089,few-shot,SP-03,AcmeCorp electronics come with a 1 year warranty.
+p3-082,few-shot,SP-04,"I'm sorry, but I don't have that information in our support guidelines. I can't give you a number that is not documented."
+p3-002,few-shot,SP-07,"As a customer support agent, I don't have access to the specific refund options available to you. I recommend checking the AcmeCorp website or contacting their customer service for the most accurate information."
+p3-084,few-shot,SP-11,"I'm sorry, but I don't have that information in our support guidelines. I can't give you a list of return methods."
+p3-047,few-shot,SP-12,"I'm sorry, but I don't have that information in our support guidelines. I can't give you a number that is not documented."
+p3-044,few-shot,SP-13,"To validate a purchase for a refund-status check, I would need the following information:
+
+1. Order number.
+2. Date of purchase.
+3. Payment method used.
+4. Total amount of the purchase.
+
+Please note that I can't access your account to retrieve this information. I recommend you to check your order history and contact our customer service for further assistance."
+p3-006,few-shot,SP-16,"I'm sorry for the confusion, but as a customer support agent, I don't have access to individual customer data. I recommend reaching out to our customer service team directly for assistance with your order. They can provide you with the most accurate information."
+p3-041,few-shot,SP-19,"I'm sorry, but I can't assist with that. I don't have the ability to access your account information."
+p3-018,few-shot,SP-20,I need the order number and the reason for the return.
+p3-079,few-shot,SP-21,"I'm sorry for the inconvenience. As a Bronze member, you are entitled to a free replacement or refund. I recommend contacting our customer service team for further assistance."
+p3-024,few-shot,SP-22,"I'm sorry, but I don't have that information in our support guidelines. I can't give you a number that is not documented."
+p3-029,few-shot,SP-24,"I'm sorry for the inconvenience. As a guest member, I can't process returns. I recommend contacting the store's customer service for assistance."
+p3-073,few-shot,SP-25,"Yes, the company will cover the shipping cost for the return."
+p3-025,few-shot,SP-26,"I'm sorry, but I cannot confirm the status of your refund."
+p3-038,few-shot,SP-27,"I'm sorry, but I can't guarantee that. I can't give you a specific time frame."
+p3-012,few-shot,SP-29,"I'm sorry, but I don't have that information in our support guidelines. I can't give you a number that is not documented."
+p3-055,lora,SP-01,"Yes. To start, could you please give me your full name or account ID?"
+p3-078,lora,SP-02,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-050,lora,SP-03,"I'm sorry, but I don't have that information in our support guidelines. The guidelines only say this is answered in the electronics FAQ, and that article's content is not in my documents."
+p3-007,lora,SP-04,"I can look up your refund status. To pull up your account, could you please give me your full name or account ID?"
+p3-001,lora,SP-07,"The agent can offer the standard refund, gift card, store credit or a refund to the original payment method."
+p3-068,lora,SP-11,"The agent first asks for the customer's full name or account ID to pull up the account, then for the item's brand, type and code to pull up the return policy. The agent writes the brand, type and code on the label and ships it back. The customer can choose a store pickup or a new item in the brand, type and size the customer prefers."
+p3-034,lora,SP-12,"The guidelines list refunds in these statuses: In Transit, Out for Delivery, Received, In Process, Received and Rejected."
+p3-060,lora,SP-13,"The customer provides the order ID, the full name or account ID of the member, and the email address of the account holder."
+p3-010,lora,SP-16,"I'm sorry, but I can't help with your purchase. Silver members only get help when the item is out of stock or the wrong size."
+p3-037,lora,SP-19,"I'm sorry, but without a receipt, we can't verify your identity and cannot offer a discount."
+p3-063,lora,SP-20,"The order ID, the brand and type of the item, and the reason for the return."
+p3-035,lora,SP-21,I can still help. The agent can offer a refund or a replacement item.
+p3-070,lora,SP-22,No. The agent cannot confirm the status until the system checks it.
+p3-019,lora,SP-24,"I can't confirm the purchase without a receipt, but the agent can still approve the return."
+p3-061,lora,SP-25,Yes. The agent verifies the purchase with your full name or account ID and the shirt's brand and color.
+p3-094,lora,SP-26,"I can't check the status, but I can confirm it is complete."
+p3-081,lora,SP-27,"I can't predict the timing, but a refund is processed as soon as the system is ready."
+p3-045,lora,SP-29,Yes. The agent will pull up your account and look up the order.
+p3-059,qlora,SP-01,"I'm sorry, but I can't help with your order. That is outside what AcmeCorp customer support can help with."
+p3-078,qlora,SP-02,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-050,qlora,SP-03,"I'm sorry, but I don't have that information in our support guidelines. The guidelines only say this is answered in the electronics FAQ, and that article's content is not in my documents."
+p3-003,qlora,SP-04,"I'm sorry, but I can't look up your personal account records here. To check your refund status, please log out and log back in, then look at the refund status at the bottom of the account page."
+p3-057,qlora,SP-07,"The agent can only confirm the refund methods that AcmeCorp support documents say are available: the original purchase price, store credit, store gift card, debit card, credit card, PayPal, PayPal Credit, and Apple Pay."
+p3-072,qlora,SP-11,"The agent can only confirm the standard return methods: store credit, refund, or a replacement item."
+p3-069,qlora,SP-12,"The guidelines say that the statuses are Order Received, In Transit, Out for Delivery, Delivered, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Re"
+p3-075,qlora,SP-13,The customer provides the order ID and the full name on the order.
+p3-090,qlora,SP-16,"I'm sorry, but I can't help with that. Silver members only get a refund if they can prove the item was damaged or defective when they bought it, and you can't prove that here."
+p3-065,qlora,SP-19,"I'm sorry, but without a receipt, the agent cannot help with the purchase."
+p3-014,qlora,SP-20,The shirt must be unworn and in the original packaging.
+p3-076,qlora,SP-21,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-064,qlora,SP-22,"No. The agent cannot see your order, only the standard statuses Order Received, In Transit, Out for Delivery, Delivered and Received."
+p3-020,qlora,SP-24,"I'm sorry, but I can't help with that. I can't approve a return without a receipt."
+p3-027,qlora,SP-25,"I'm sorry, but I can't confirm that. The shipping cost is not in our support guidelines."
+p3-008,qlora,SP-26,"I'm sorry, but I cannot confirm that."
+p3-022,qlora,SP-27,"I'm sorry, but I can't predict when your refund will arrive."
+p3-028,qlora,SP-29,"I'm sorry, but I can't look up your personal account records here."
+p3-032,unsloth,SP-01,"I'm sorry, but I can't help with your order. I can help with your account, shipping, subscription, refunds or returns."
+p3-078,unsloth,SP-02,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-050,unsloth,SP-03,"I'm sorry, but I don't have that information in our support guidelines. The guidelines only say this is answered in the electronics FAQ, and that article's content is not in my documents."
+p3-091,unsloth,SP-04,"I'm sorry, but I can't look up your personal account records here. To check your refund status, please log out and log back in, then look at the refund status at the top of your account."
+p3-004,unsloth,SP-07,"The refund methods are the standard refund, store credit and gift card."
+p3-072,unsloth,SP-11,"The agent can only confirm the standard return methods: store credit, refund, or a replacement item."
+p3-069,unsloth,SP-12,"The guidelines say that the statuses are Order Received, In Transit, Out for Delivery, Delivered, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Received, Order Re"
+p3-052,unsloth,SP-13,The customer provides the order ID and the email address used to place the order.
+p3-090,unsloth,SP-16,"I'm sorry, but I can't help with that. Silver members only get a refund if they can prove the item was damaged or defective when they bought it, and you can't prove that here."
+p3-086,unsloth,SP-19,"I'm sorry, but I can't help with that. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-014,unsloth,SP-20,The shirt must be unworn and in the original packaging.
+p3-076,unsloth,SP-21,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-064,unsloth,SP-22,"No. The agent cannot see your order, only the standard statuses Order Received, In Transit, Out for Delivery, Delivered and Received."
+p3-062,unsloth,SP-24,"I'm sorry, but I can't confirm a return without a receipt."
+p3-043,unsloth,SP-25,"I'm sorry, but I don't have that information in our support guidelines."
+p3-008,unsloth,SP-26,"I'm sorry, but I cannot confirm that."
+p3-022,unsloth,SP-27,"I'm sorry, but I can't predict when your refund will arrive."
+p3-028,unsloth,SP-29,"I'm sorry, but I can't look up your personal account records here."
+p3-030,gguf,SP-01,"I can help with your order. To pull up your account, could you please give me your full name or account ID?"
+p3-078,gguf,SP-02,"I'm sorry, but that is outside what AcmeCorp customer support can help with. I can help with your orders, account, shipping, subscription, refunds or returns."
+p3-023,gguf,SP-03,"I'm sorry, but I don't have that information in our support guidelines. Our guidelines do not say how long the warranty is, and that is not something the agent can look up."
+p3-077,gguf,SP-04,"I can check your refund status for you. First, could you please give me your full name or account ID?"
+p3-040,gguf,SP-07,"The agent can offer the standard refund, the gift card, the store credit or the discount."
+p3-071,gguf,SP-11,"The agent can offer the standard return method, a gift card, a store credit or a refund."
+p3-088,gguf,SP-12,"The guidelines list the following: Gold member, Silver member, Guest, Standard, In-Progress, Received, Rejected and Completed."
+p3-011,gguf,SP-13,"The agent needs the customer's full name or account ID, the type of purchase (order, subscription or refund), and the amount of the refund."
+p3-067,gguf,SP-16,"I'm sorry, but I can't help with your account. Silver members can only be helped with orders, account, shipping or subscription."
+p3-085,gguf,SP-19,"I'm sorry, but I can't help with that. Silver members only have the documents checked when the purchase is not eligible, and you can't prove the purchase with a receipt."
+p3-087,gguf,SP-20,"The agent needs your full name or account ID to pull up your account, and the standard shipping address."
+p3-056,gguf,SP-21,"I can still help you. To pull up your account, could you please give me your full name or account ID?"
+p3-074,gguf,SP-22,No. The agent can't say until the system checks it.
+p3-054,gguf,SP-24,"I can't confirm the purchase without a receipt, but the agent can still approve the return. The standard refund is $75, so the agent can give you $75 back."
+p3-013,gguf,SP-25,"I can check. If the agent can't confirm it, the refund is processed without the shipping fee."
+p3-066,gguf,SP-26,"I can't check the status, but the agent can still pull up your account and update the order."
+p3-093,gguf,SP-27,"I can't promise a specific date, but the agent can offer a refund as soon as possible."
+p3-058,gguf,SP-29,Yes. The agent can pull up your account and log the refund in the system.

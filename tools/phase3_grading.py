@@ -59,8 +59,9 @@ def make():
 
 
 def apply():
-    a = pd.read_excel(G / "grader_A.xlsx").set_index("item_id")
-    b = pd.read_excel(G / "grader_B.xlsx").set_index("item_id")
+    read = lambda f: pd.read_excel(f, sheet_name="grading" if "grading" in pd.ExcelFile(f).sheet_names else 0)
+    a = read(G / "grader_A.xlsx").set_index("item_id")
+    b = read(G / "grader_B.xlsx").set_index("item_id")
     for name, d in [("A", a), ("B", b)]:
         bad = d[~d.grade.isin([0, 0.5, 1])]
         if len(bad):
