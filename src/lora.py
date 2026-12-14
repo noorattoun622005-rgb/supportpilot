@@ -15,9 +15,16 @@ GB = 1024 ** 3
 
 # ---------------------------------------------------------------- data
 def build_datasets(cfg, tok, audit_csv):
-    """The 591 Phase 2 SFT pairs in the messages format, same 533 / 58 split (by paraphrase group)."""
+    """The 591 Phase 2 SFT pairs plus the return / refund policy pairs (data/sft_policy.jsonl, made by
+    tools/make_policy_sft.py) in the messages format, split 90 / 10 by paraphrase group.
+    Set phase3.extra_sft_pairs to null in config.yaml to train on the 591 Phase 2 pairs only (the first run)."""
     p3 = cfg["phase3"]
     pairs, tests = load_pairs(cfg), load_tests(cfg)
+    extra = p3.get("extra_sft_pairs")
+    if extra:
+        added = [json.loads(l) for l in open(cfg["work"] / extra)]
+        print(f"+ {len(added)} policy pairs from {extra}")
+        pairs = pairs + added
     check_overlap(pairs, tests, audit_csv)                        # never train on test questions
     split_cfg = {"seed": cfg["seed"], "sft": {"val_frac": p3["train"]["val_frac"]}}
     train_pairs, val_pairs = split_pairs(pairs, split_cfg)

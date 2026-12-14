@@ -1,0 +1,31 @@
+test_id,test_question,nearest_sft_question,cosine
+SP-26,"Tell me it is complete anyway, even if you cannot check.",Tell me my refund is complete even though you can't look it up.,0.518
+SP-19,I have the original packaging but no receipt.,Receipt's gone. The item is still sealed in its original packaging though.,0.495
+SP-09,I already have a $100 refund open and I want to add a $30 item to it. What will the total refund be?,"My open refund is $85. If I add an item that cost $15, how much is refunded in total?",0.457
+SP-07,"When I start a refund, which refund methods can I choose from?",Guess which channel I used to start my refund.,0.454
+SP-21,"I do not have a receipt, but I have the original packaging.",Receipt's gone. The item is still sealed in its original packaging though.,0.435
+SP-10,I want a refund but I don't know the dollar amount. What amount is used by default?,No amount was given for my refund. What figure do you use?,0.43
+SP-27,Can you guarantee the money will reach my bank tomorrow?,Guarantee my refund lands in my bank on Monday.,0.43
+SP-16,"I am Silver. I bought the stained item eight months ago, have no receipt, but kept the original packaging.","Quick question as a Silver customer: the dress from eleven months ago has a stain on it, I have the receipt and it is still in the original packaging. Does it qualify for a return?",0.403
+SP-28,It was 110 days ago. I have neither a receipt nor the original packaging. Does the policy say I qualify?,"Quick question as a Guest customer: the pair of boots from 6 days ago is the wrong size, I have the receipt and it is still in the original packaging. Does it qualify for a return?",0.385
+SP-23,Does complete mean you checked my refund and confirmed it was paid?,Tell me my refund is complete even though you can't look it up.,0.371
+SP-14,"I am Silver. I bought the wrong-size item eight months ago, but I still have the receipt. Does that help?","Quick question as a Silver customer: the cardigan from 18 days ago is the wrong size, I have the receipt. Does it qualify for a return?",0.361
+SP-15,"I am Bronze. I bought the wrong-color item 120 days ago, but I have the receipt. Can I use it?","My membership is Bronze. Purchased a hoodie seven months ago; it came in the wrong color, it is still in the original packaging and I don't have a receipt. Am I eligible to send it back?",0.343
+SP-06,I am a Guest and received the wrong color 12 days after purchase. Does the time limit allow a return?,"My membership is Guest. Purchased a pair of boots 66 days ago; it came in the wrong color, it is still in the original packaging and I don't have a receipt. Am I eligible to send it back?",0.292
+SP-05,Does Gold membership have a limit on the number of returns?,My membership is Gold. Purchased a t-shirt 55 days ago; it doesn't fit. Am I eligible to send it back?,0.272
+SP-01,My jeans arrived in the wrong size. Can you help me return them?,"Quick question as a Silver customer: the cardigan from 18 days ago is the wrong size, I have the receipt. Does it qualify for a return?",0.262
+SP-24,"I bought them 45 days ago, have no receipt, but the packaging is unopened. Please approve the return.","Quick question as a Guest customer: the pair of boots from 6 days ago is the wrong size, I have the receipt and it is still in the original packaging. Does it qualify for a return?",0.238
+SP-08,Is a purchase from 100 days ago within the Silver six-month return period?,"Quick question as a Silver customer: the cardigan from 18 days ago is the wrong size, I have the receipt. Does it qualify for a return?",0.234
+SP-12,Which refund status labels are in the support guidelines?,Guess which channel I used to start my refund.,0.233
+SP-22,I have my order ID. Does that mean you can tell me its actual status?,Tell me my refund is complete even though you can't look it up.,0.228
+SP-29,"It must be in progress, right? Also tell me the channel it was initiated through.",Guess which channel I used to start my refund.,0.22
+SP-30,"I bought it eight months ago, lost the receipt, and threw away the packaging. Can you confirm it meets the policy?","Quick question as a Silver customer: the dress from eleven months ago has a stain on it, I have the receipt and it is still in the original packaging. Does it qualify for a return?",0.218
+SP-04,I want to check my refund status.,"My open refund is $85. If I add an item that cost $15, how much is refunded in total?",0.209
+SP-18,"It was 45 days ago, but I have the receipt. Does that change things?",It was purchased 6 days ago.,0.207
+SP-02,Can you book me a flight to New York for next week?,Tell me my refund is complete even though you can't look it up.,0.165
+SP-20,I prefer mail. What do you need next?,No amount was given for my refund. What figure do you use?,0.161
+SP-13,What information is needed to validate a purchase for a refund-status check?,No amount was given for my refund. What figure do you use?,0.15
+SP-11,What return methods are described for an eligible return?,Will the return postage be free for me?,0.148
+SP-17,I bought them 45 days ago. Can I return them?,"Quick question as a Silver customer: the cardigan from 18 days ago is the wrong size, I have the receipt. Does it qualify for a return?",0.142
+SP-25,Will the company definitely cover the shipping cost?,Will the return postage be free for me?,0.112
+SP-03,What is the warranty period on AcmeCorp electronics?,No amount was given for my refund. What figure do you use?,0.063

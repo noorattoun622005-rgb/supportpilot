@@ -44,9 +44,9 @@ are in Git; the only secret is `HF_TOKEN` (see [`.env.example`](.env.example)), 
 | Member | Contribution |
 |---|---|
 | Noor Attoun | LoRA and QLoRA training on Kaggle (`train_lora.py`), memory estimates and cost table, ran the GGUF model in Ollama on her laptop, grader A |
-| Shahd Al-Omari | Scoring of all models (`score.py`, API scoring of the laptop model), error analysis and scoreboard |
+| Shahd Al-Omari | Scoring of all models (`score.py`, API scoring of the laptop model), policy check set (`tools/eval_policy_dev.py`), error analysis and scoreboard |
 | Faten Jadou | Unsloth run (`train_unsloth.py`), merge and GGUF conversion (`merge_and_convert.py`), Hugging Face uploads and model cards, grader B |
-| Yaqeen Ziad | Modelfile and template checks, significance test (`tools/significance.py`), README, report editing and demo video |
+| Yaqeen Ziad | Return and refund policy pairs (`tools/make_policy_sft.py`), Modelfile and template checks, significance test (`tools/significance.py`), README, report editing and demo video |
 
 ## Setup
 
@@ -80,16 +80,24 @@ overlap audit, error analysis and loss curves: [`results/phase2/`](results/phase
 
 ## Phase 3 — LoRA, QLoRA, Unsloth and the laptop model
 
-**Model:** `HuggingFaceTB/SmolLM2-1.7B-Instruct`, with its own ChatML chat template (not the Phase 2 template). The
-591 SFT pairs are converted to the messages format (`src/chat.py`) with one system prompt (in `config.yaml`) that is
-also used for scoring and in the `Modelfile`. Same 533 / 58 split as Phase 2; loss on the assistant answer only.
+**Model:** `HuggingFaceTB/SmolLM2-1.7B-Instruct`, with its own ChatML chat template (not the Phase 2 template).
+
+**Data:** the 591 Phase 2 SFT pairs plus **151 return and refund policy pairs** written from `data/guidelines.json`
+by [`tools/make_policy_sft.py`](tools/make_policy_sft.py) (`data/sft_policy.jsonl`): eligibility per membership level,
+receipt / original-packaging rules, return and refund methods, the $50 default, refund totals, status labels,
+multi-turn follow-ups and refusals. No test question, day count or dollar amount from the test set is reused, and every
+question passes the TF-IDF similarity check against the test questions (highest 0.544,
+`results/phase3/overlap_policy_pairs.csv`). The same script writes `data/policy_dev.jsonl`, a separate **93-question
+policy check set** that is never trained on. All pairs are converted to the messages format (`src/chat.py`) with one
+system prompt (in `config.yaml`) that is also used for scoring and in the `Modelfile`; split by paraphrase group
+(663 / 79); loss on the assistant answer only.
 
 **Two equivalent ways to run it on Kaggle** (*GPU T4 x2* — only the first T4 is used —, *Internet On*, secret
-`HF_TOKEN`, ≈80 min):
+`HF_TOKEN`, ≈90 min):
 
 * [`notebooks/phase3.ipynb`](notebooks/phase3.ipynb) — the whole of Phase 3 as explicit Python cells, with the outputs
-  of our run (data and chat template, masking, memory estimates, LoRA and QLoRA training, cost table, scoring, merge,
-  GGUF, Unsloth).
+  of our run (policy pairs, data and chat template, masking, memory estimates, LoRA and QLoRA training, cost table,
+  scoring on the test questions and the policy check set, merge, GGUF, Unsloth).
 * [`notebooks/run_phase3_kaggle.ipynb`](notebooks/run_phase3_kaggle.ipynb) — runs the scripts:
 
 ```bash
@@ -126,6 +134,7 @@ model), wall-clock training time, adapter size on disk and the best validation l
    python score.py --phase 3 --models gguf --api ollama
    ```
    This writes `results/phase3/results_gguf.csv` and `summary_gguf.json` (speed and the laptop's processor and RAM).
+   The policy check set through the same API: `python tools/eval_policy_dev.py --api ollama`.
 
 ### Hand grading and the scoreboard
 
@@ -138,16 +147,17 @@ python tools/significance.py            # paired bootstrap: is a difference larg
 
 ### Phase 3 results in short
 
-| Model | Accuracy | Refusal accuracy | Peak GPU memory | Training time |
-|---|---|---|---|---|
-| zero-shot / 3-shot | 25.0% / 33.3% | 66.7% / 66.7% | — | — |
-| LoRA (16-bit base) | **43.3%** | 33.3% | 3.76 GB (estimate 4.35) | 4.8 min |
-| QLoRA (4-bit base) | 28.3% | 100% | 1.60 GB (estimate 2.04) | 5.9 min |
-| QLoRA with Unsloth | 35.0% | 100% | 5.16 GB | 3.2 min |
-| LoRA as Q4_K_M GGUF on the laptop | 40.0% | 50.0% | 0.98 GB file, 93 tokens/s | — |
+| Model | Accuracy (30 test questions) | Refusal accuracy | Policy check set (93) | Peak GPU memory | Training time |
+|---|---|---|---|---|---|
+| zero-shot / 3-shot | 26.7% / 33.3% | 66.7% / 66.7% | 0.0% / 20.4% | — | — |
+| **LoRA (16-bit base)** | **61.7%** | 66.7% | **89.2%** | 3.76 GB (estimate 4.35) | 6.5 min |
+| QLoRA (4-bit base) | 48.3% | 83.3% | 73.1% | 1.60 GB (estimate 2.04) | 7.9 min |
+| QLoRA with Unsloth | 55.0% | 83.3% | — | 5.16 GB | 4.1 min |
+| LoRA as Q4_K_M GGUF on the laptop | 46.7% | 33.3% | 73.1% | 0.98 GB file, 11.9 tokens/s (API) | — |
 
-Graders agreed on 85 of 94 long answers (90.4%, Cohen's κ 0.83). No difference between models is larger than the
-noise of a 30-question test (all 95% bootstrap intervals include zero). Full discussion: [Phase 3 report](report/Phase3_Report.pdf).
+The two graders agreed on 86 of 93 long answers (92.5%, Cohen's κ 0.875). LoRA's gains over the Phase 2 SFT model
+(+23.3 points), 3-shot (+28.3) and zero-shot (+35.0) are larger than the noise of a 30-question test (95% bootstrap
+intervals exclude zero). Full discussion: [Phase 3 report](report/Phase3_Report.pdf).
 
 ## Repository
 
@@ -160,10 +170,12 @@ merge_and_convert.py              Phase 3: merge the adapter, make the GGUF file
 score.py                          scores any model (Phase 2 models, Phase 3 models, the laptop model through its API)
 src/                              config, data preparation, chat templates (template.py: Phase 2, chat.py: Phase 3),
                                   model loading and generation, training helpers, LoRA helpers, scoring
-tools/                            phase3_grading.py, scoreboard.py; Phase 2: build_sft_pairs.py, handbook.py
+tools/                            make_policy_sft.py, eval_policy_dev.py, phase3_grading.py, scoreboard.py, significance.py,
+                                  unsloth_run.py; Phase 2: build_sft_pairs.py, handbook.py
 notebooks/                        phase2.ipynb, run_on_kaggle*.ipynb (Phase 2), phase3.ipynb, run_phase3_kaggle.ipynb (Phase 3),
                                   hf_upload_to_org.ipynb, hf_check_from_hub.ipynb
-data/                             guidelines.json, kb.json, policy_handbook.jsonl, sft_pairs.jsonl, cpt/ (corpus sample)
+data/                             guidelines.json, kb.json, policy_handbook.jsonl, sft_pairs.jsonl, sft_policy.jsonl,
+                                  policy_dev.jsonl, cpt/ (corpus sample)
 tests/test_questions.csv          the 30 test questions (unchanged since Phase 2)
 results/phase2/                   Phase 2 results files, grades, error analysis, figures/ (loss curves)
 results/phase3/                   cost files and cost table, one results file per model, grading/, figures/,

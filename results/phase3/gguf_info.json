@@ -1,6 +1,6 @@
 {
   "run_deployed": "lora",
-  "llama_cpp_commit": "ee46715",
+  "llama_cpp_commit": "4b6414f",
   "quant": "Q4_K_M",
   "merged_fp16_gb": 3.190855696797371,
   "gguf_f16_gb": 3.1895337402820587,

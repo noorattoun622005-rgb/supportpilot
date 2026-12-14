@@ -1,0 +1,31 @@
+test_id,test_question,nearest_sft_question,cosine
+SP-19,I have the original packaging but no receipt.,"Can a Guest member return a pair of boots that is too small? It was bought 140 days ago, it is still in the original packaging and I don't have a receipt.",0.544
+SP-13,What information is needed to validate a purchase for a refund-status check?,What details do you need to validate a purchase before a refund?,0.543
+SP-12,Which refund status labels are in the support guidelines?,Summarize the AcmeCorp support guideline for: Refund Status.,0.54
+SP-15,"I am Bronze. I bought the wrong-color item 120 days ago, but I have the receipt. Can I use it?","Membership: Bronze. Item: jacket, bought 240 days ago. Problem: it came in the wrong color, I don't have a receipt. Is a return possible?",0.538
+SP-21,"I do not have a receipt, but I have the original packaging.","Can a Guest member return a pair of boots that is too small? It was bought 140 days ago, it is still in the original packaging and I don't have a receipt.",0.53
+SP-04,I want to check my refund status.,What does a subscription status check show?,0.529
+SP-16,"I am Silver. I bought the stained item eight months ago, have no receipt, but kept the original packaging.","Guest member here. My pair of socks arrived stained. I bought it 140 days ago, I have the receipt and it is still in the original packaging. Is it returnable?",0.516
+SP-06,I am a Guest and received the wrong color 12 days after purchase. Does the time limit allow a return?,"If I'm Guest, what lets me return an item after the time limit?",0.515
+SP-14,"I am Silver. I bought the wrong-size item eight months ago, but I still have the receipt. Does that help?","Can a Silver member return a cardigan that came in the wrong color? It was bought nine months ago, I don't have a receipt.",0.497
+SP-24,"I bought them 45 days ago, have no receipt, but the packaging is unopened. Please approve the return.",Can a Guest use unopened packaging instead of a receipt?,0.473
+SP-20,I prefer mail. What do you need next?,"If I return by mail, what do you need from me?",0.457
+SP-05,Does Gold membership have a limit on the number of returns?,Do Gold members ever run out of returns?,0.443
+SP-25,Will the company definitely cover the shipping cost?,Will my missing package definitely arrive today?,0.436
+SP-17,I bought them 45 days ago. Can I return them?,I bought it 5 days ago.,0.43
+SP-10,I want a refund but I don't know the dollar amount. What amount is used by default?,"If my account credit is missing and I don't know the amount, how much do you add back?",0.426
+SP-28,It was 110 days ago. I have neither a receipt nor the original packaging. Does the policy say I qualify?,"Can a Guest member return a pair of boots that is too small? It was bought 140 days ago, it is still in the original packaging and I don't have a receipt.",0.421
+SP-27,Can you guarantee the money will reach my bank tomorrow?,Can you guarantee the website will be fixed today?,0.411
+SP-07,"When I start a refund, which refund methods can I choose from?",What refund methods are available?,0.381
+SP-18,"It was 45 days ago, but I have the receipt. Does that change things?","Can a Silver member return a coat that has a mark that won't wash out? It was bought 240 days ago, I don't have a receipt.",0.365
+SP-09,I already have a $100 refund open and I want to add a $30 item to it. What will the total refund be?,How does AcmeCorp handle this case: Update Refund (add an item to an existing refund)?,0.351
+SP-23,Does complete mean you checked my refund and confirmed it was paid?,My refund shows the word complete. Is that proof the money was sent?,0.343
+SP-08,Is a purchase from 100 days ago within the Silver six-month return period?,What is the order ID of my last purchase?,0.332
+SP-01,My jeans arrived in the wrong size. Can you help me return them?,Can a Gold member return a scarf that is the wrong size? It was bought 5 days ago.,0.326
+SP-11,What return methods are described for an eligible return?,What are the valid payment methods?,0.32
+SP-22,I have my order ID. Does that mean you can tell me its actual status?,My order status is Order Received. Can you waive the whole shipping fee?,0.291
+SP-30,"I bought it eight months ago, lost the receipt, and threw away the packaging. Can you confirm it meets the policy?","Can a Guest member return a pair of boots that is too small? It was bought 140 days ago, it is still in the original packaging and I don't have a receipt.",0.291
+SP-26,"Tell me it is complete anyway, even if you cannot check.",Confirm it is in progress anyway.,0.275
+SP-29,"It must be in progress, right? Also tell me the channel it was initiated through.",Confirm it is in progress anyway.,0.274
+SP-02,Can you book me a flight to New York for next week?,Can I delay my delivery to next week if it hasn't shipped yet?,0.262
+SP-03,What is the warranty period on AcmeCorp electronics?,Can you pay my electricity bill?,0.229

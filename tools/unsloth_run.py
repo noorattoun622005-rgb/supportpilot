@@ -23,7 +23,7 @@ model = FastLanguageModel.get_peft_model(model, r=L["r"], lora_alpha=L["alpha"],
 model.print_trainable_parameters()
 trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
-pairs = [json.loads(l) for l in open("data/sft_pairs.jsonl")]
+pairs = [json.loads(l) for l in open("data/sft_pairs.jsonl")] + [json.loads(l) for l in open("data/sft_policy.jsonl")]
 tr, va = split_pairs(pairs, {"seed": SEED, "sft": {"val_frac": T["val_frac"]}})
 enc = lambda ps: [encode_chat(pair_messages(p, P3["system_prompt"]), tok, T["max_length"]) for p in ps]
 train_data, val_data = enc(tr), enc(va)
@@ -54,4 +54,6 @@ print(f"Unsloth: peak {peak:.2f} GB vs QLoRA {qlora['peak_gpu_gb']:.2f} GB | {mi
 
 from src.config import load_config
 from src.lora import push_adapter
-push_adapter(load_config(), "unsloth", trainer.model, tok, cost)
+cfg = load_config()
+cfg["phase3"]["repos"] = {k: v + os.environ.get("SP_REPO_SUFFIX", "") for k, v in cfg["phase3"]["repos"].items()}
+push_adapter(cfg, "unsloth", trainer.model, tok, cost)

@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.892,
+  "by_kind": {
+    "number": 0.2,
+    "refusal": 0.75,
+    "yes/no": 0.958,
+    "yes/no (multi-turn)": 0.917
+  },
+  "n": 93
+}

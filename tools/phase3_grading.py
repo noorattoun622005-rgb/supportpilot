@@ -63,6 +63,7 @@ def apply():
     a = read(G / "grader_A.xlsx").set_index("item_id")
     b = read(G / "grader_B.xlsx").set_index("item_id")
     for name, d in [("A", a), ("B", b)]:
+        d["grade"] = pd.to_numeric(d.grade, errors="coerce")     # a grade picked from the list may be saved as text
         bad = d[~d.grade.isin([0, 0.5, 1])]
         if len(bad):
             sys.exit(f"grader {name}: grade must be 0, 0.5 or 1 for every item; check {list(bad.index)[:10]}")

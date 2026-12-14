@@ -62,6 +62,9 @@ phase3:
   system_prompt: >-
     You are a customer support agent for AcmeCorp. Answer using AcmeCorp support policy. If the policy does not
     cover the question, or it needs live account data or a promise, say that you don't have that information.
+  # Return / refund policy pairs written from the guidelines (tools/make_policy_sft.py); null = Phase 2 pairs only
+  extra_sft_pairs: data/sft_policy.jsonl
+  policy_dev: data/policy_dev.jsonl             # 93 separate check questions, never trained on (tools/eval_policy_dev.py)
   few_shot_ids: [sft-0149, sft-0231, sft-0552]  # 3 SFT pairs (a fact, a yes/no scenario, a refusal); never test questions
   lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: all-linear}
   train:
@@ -73,7 +76,7 @@ phase3:
     epochs: 3
     max_length: 1024            # longest example is under 200 tokens, so nothing is cut
     eval_steps: 25
-    val_frac: 0.10              # same split as Phase 2 (by paraphrase group): 533 train / 58 validation
+    val_frac: 0.10              # split by paraphrase group, as in Phase 2
     smoke_steps: 60
   gen: {max_new_tokens: 128, temperature: 0}   # same as Phase 2
   gguf: {quant: Q4_K_M}         # llama.cpp from GitHub; the commit used is saved in results/phase3/gguf_info.json

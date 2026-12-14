@@ -1,9 +1,9 @@
 {
-  "accuracy": 0.5,
-  "refusal_accuracy": 0.5,
+  "accuracy": 0.7,
+  "refusal_accuracy": 0.8333333333333334,
   "over_refusal": 0.08333333333333333,
   "stopped_cleanly": 1.0,
-  "latency_s": 1.3351333333333335,
+  "latency_s": 1.8182333333333331,
   "human_graded": 0,
   "to_grade": 18
 }

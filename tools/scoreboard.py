@@ -99,6 +99,18 @@ def main():
         md += ["", f"Laptop model: `{g['gguf_file']}` ({g['gguf_q4_gb']:.2f} GB, {g['quant']}, from the "
                    f"{g['run_deployed']} adapter), {s.get('tokens_per_s', 0):.1f} tokens/s via {lap.get('api', '?')} "
                    f"on {lap.get('os', '?')}, {lap.get('processor', '?')}, {lap.get('ram_gb', '?')} GB RAM."]
+    # second measure: the 93 policy check questions (data/policy_dev.jsonl, never trained on, scored automatically)
+    dev = [(lab, R3 / f"policy_dev_{m}.json") for lab, m in
+           [("zero-shot", "zero-shot"), ("3-shot prompt", "few-shot"), ("LoRA", "lora"), ("QLoRA", "qlora"), ("LoRA, Q4_K_M GGUF on the laptop", "gguf")]]
+    if any(f.exists() for _, f in dev):
+        md += ["", "**Policy check set** (93 questions with other wordings and numbers, never trained on; yes/no -> first word, "
+                   "number -> first number, refusal -> declines). Always answering \"Yes\" would score 58.1%.", "",
+               "| Model | All 93 | Yes/no (48) | Yes/no, multi-turn (36) | Numbers (5) | Refusals (4) |", "|---|---|---|---|---|---|"]
+        for lab, f in dev:
+            if f.exists():
+                d = json.load(open(f)); k = d["by_kind"]
+                md.append(f"| {lab} | {pct(d['accuracy'])} | {pct(k.get('yes/no', 0))} | {pct(k.get('yes/no (multi-turn)', 0))} | "
+                          f"{pct(k.get('number', 0))} | {pct(k.get('refusal', 0))} |")
     (ROOT / "SCOREBOARD.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
@@ -165,7 +177,14 @@ def main():
                          "model_answer": r.model_answer, "score": r.score, "suggested_cause": cause,
                          "zero_shot_correct": base_ok, "closest_sft_answer_similarity": round(float(s), 2),
                          "final_cause": "", "comment": ""})
-        pd.DataFrame(rows).to_excel(R3 / f"error_analysis_{best}.xlsx", index=False)
+        out = pd.DataFrame(rows)
+        f = R3 / f"error_analysis_{best}.xlsx"
+        if f.exists():                     # keep the causes and comments already written by hand
+            old = pd.read_excel(f).set_index("test_id")
+            for col in ["final_cause", "comment"]:
+                if col in old:
+                    out[col] = [old[col].get(t, v) if pd.notna(old[col].get(t)) else v for t, v in zip(out.test_id, out[col])]
+        out.to_excel(f, index=False)
         print(f"\nbest fine-tuned model: {best} ({pct(df.score.mean())}); {len(rows)} wrong answers -> "
               f"error_analysis_{best}.xlsx (check each suggested cause, write it in final_cause)")
 
