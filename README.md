@@ -39,14 +39,14 @@ are in Git; the only secret is `HF_TOKEN` (see [`.env.example`](.env.example)), 
 | Faten Jadou | Corpus | Prepared the CPT corpus (cleaning, PII placeholders, document-level splits) |
 | Yaqeen Ziad | Test set and results | Revised the 30 test questions from v1 to v2, built the scoreboard, tables and figures |
 
-**Phase 3** (work divided equally)
+**Phase 3** (Noor led the project and the final integration; the other work was divided equally)
 
 | Member | Contribution |
 |---|---|
-| Noor Attoun | LoRA and QLoRA training on Kaggle (`train_lora.py`), memory estimates and cost table, ran the GGUF model in Ollama on her laptop, grader A |
-| Shahd Al-Omari | Scoring of all models (`score.py`, API scoring of the laptop model), policy check set (`tools/eval_policy_dev.py`), error analysis and scoreboard |
+| Noor Attoun (team lead) | LoRA and QLoRA training on Kaggle (`train_lora.py`), memory estimates and cost table, final notebook run and the 5-epoch comparison, GGUF model in Ollama on her laptop (test questions and policy check set), grader A, report and final integration |
+| Shahd Al-Omari | Scoring of all models (`score.py`) and of the policy check set (`tools/eval_policy_dev.py`), error analysis and scoreboard |
 | Faten Jadou | Unsloth run (`train_unsloth.py`), merge and GGUF conversion (`merge_and_convert.py`), Hugging Face uploads and model cards, grader B |
-| Yaqeen Ziad | Return and refund policy pairs (`tools/make_policy_sft.py`), Modelfile and template checks, significance test (`tools/significance.py`), README, report editing and demo video |
+| Yaqeen Ziad | Return and refund policy pairs and overlap check (`tools/make_policy_sft.py`), Modelfile and template checks, significance test (`tools/significance.py`), README and demo video |
 
 ## Setup
 
