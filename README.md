@@ -45,7 +45,7 @@ are in Git; the only secret is `HF_TOKEN` (see [`.env.example`](.env.example)), 
 |---|---|
 | Noor Attoun | LoRA and QLoRA training on Kaggle (`train_lora.py`), memory estimates and cost table, final notebook run and the 5-epoch comparison, Hugging Face uploads, laptop model in Ollama (test questions and policy check set), demo video |
 | Shahd Al-Omari | Scoring code for all models, including the API mode for the laptop model (`score.py`), and the policy check set (`tools/eval_policy_dev.py`), error analysis and scoreboard, grader A |
-| Faten Jadou | Unsloth run and comparison with QLoRA (`train_unsloth.py`), merge, check and GGUF conversion (`merge_and_convert.py`), model cards, demo video |
+| Faten Jadou | Unsloth run and comparison with QLoRA (`train_unsloth.py`), merge, check and GGUF conversion (`merge_and_convert.py`), model cards |
 | Yaqeen Ziad | The 151 policy pairs, the 93-question check set and their overlap check (`tools/make_policy_sft.py`), Modelfile and template checks, significance test (`tools/significance.py`), README, grader B |
 
 ## Setup
