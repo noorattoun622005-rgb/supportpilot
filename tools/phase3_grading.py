@@ -2,7 +2,7 @@
 and blind (model names hidden, order shuffled), then settle disagreements together.
 
     python tools/phase3_grading.py make     # results/phase3/grading/grader_A_blank.xlsx, grader_B_blank.xlsx
-    # Noor fills grader_A.xlsx, Shahd fills grader_B.xlsx (column "grade"), each alone; put both in results/phase3/grading/
+    # Faten fills grader_A.xlsx, Shahd fills grader_B.xlsx (column "grade"), each alone; put both in results/phase3/grading/
     python tools/phase3_grading.py apply    # agreement + Cohen's kappa, disagreements.xlsx
     # settle each disagreement together: fill column "final" in disagreements.xlsx, save it, then run apply again
     -> results/phase3/grading/human_grades.csv, used by score.py and tools/scoreboard.py
